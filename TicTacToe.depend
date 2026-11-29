@@ -1,7 +1,7 @@
 # depslib dependency file v1.0
 1794244419 source:c:\users\james\documents\github\tic-tac-toe\test.c
 
-1795807724 source:c:\users\james\documents\github\tic-tac-toe\main.c
+1795966312 source:c:\users\james\documents\github\tic-tac-toe\main.c
 	<stdio.h>
 	<stdlib.h>
 	<raylib.h>
@@ -23,7 +23,7 @@
 1795375074 source:c:\users\james\documents\github\tic-tac-toe\board.c
 	<raylib.h>
 
-1795807124 source:c:\users\james\documents\github\tic-tac-toe\buttons.c
+1795964715 source:c:\users\james\documents\github\tic-tac-toe\buttons.c
 	<raylib.h>
 	"Buttons.h"
 
@@ -37,11 +37,11 @@
 	<raylib.h>
 	"Buttons.h"
 
-1795605461 source:c:\users\james\documents\github\tic-tac-toe\mouseclicks.c
+1795964538 source:c:\users\james\documents\github\tic-tac-toe\mouseclicks.c
 	"Buttons.h"
 	"Board.h"
 
-1795605440 c:\users\james\documents\github\tic-tac-toe\mouseclicks.h
+1795964538 c:\users\james\documents\github\tic-tac-toe\mouseclicks.h
 
 1795545477 source:c:\users\james\documents\github\tic-tac-toe\winner.c
 	"Buttons.h"
