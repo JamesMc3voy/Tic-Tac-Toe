@@ -1,4 +1,20 @@
+/**********************************************************************
+*Title              :   Tic Tac Toe Project
+*FileName           :   Winner.c
+*Authors            :   James
+*Origin Date        :   9/Nov/2026
+************************************************************************/
+/**********************************************************
+*Includes
+**********************************************************/
 #include "Buttons.h"
+
+/************ History Of Changes *************************************
+Date        Initials        Description
+14/11/26    JM              Began winner check 3x3
+15/11/26    JM              Fixed up turn switching
+17/11/26    JM              Finished both winner 3x3 and 4x4 code
+*********************************************************************/
 int winner = 4; //no outcome
 void CheckWinner3x3(BoardSquares Buttons[], int n, int *winner)
 {

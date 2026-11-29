@@ -1,10 +1,24 @@
-
+/**********************************************************************
+*Title              :   Tic Tac Toe Project
+*FileName           :   Board.h
+*Authors            :   James
+*Origin Date        :   9/Nov/2026
+************************************************************************/
+/**********************************************************
+*Includes
+**********************************************************/
 #ifndef BOARD_H // prevents the header files from being inlcuded more than once
 #define BOARD_H
 #ifndef UI_H
 #define UI_H
 #include <raylib.h>
 
+/************ History Of Changes *************************************
+Date        Initials        Description
+10/11/26    JM              DrawBoard
+10/11/26    JM              DrawX
+10/11/26    JM              DrawO
+*********************************************************************/
 typedef enum {
     STATE_MENU,
     STATE_PLAYING,

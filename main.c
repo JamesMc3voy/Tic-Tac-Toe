@@ -1,3 +1,12 @@
+/**********************************************************************
+*Title              :   Tic Tac Toe Project
+*FileName           :   main.c
+*Authors            :   James, Matthew, Malek
+*Origin Date        :   9/Nov/2026
+************************************************************************/
+/**********************************************************
+*Includes
+**********************************************************/
 #include <stdio.h>
 #include <stdlib.h>
 #include <raylib.h>
@@ -123,12 +132,13 @@ int main()
             DrawBoardButtons(Buttons, n); //draws the squares for the board that the user will click
             DrawBoardSizeButtons(BoardSize);//draw the buttons for the 3x3 or 4x4 board
             DrawSelectPlayerButtons(players); // draw the buttons for the player or bot game modes
-            DrawNewGameBtn(ResetBtn);
+            DrawNewGameBtn(ResetBtn);//draw the reset btn
 
             BoardSizeSelect(BoardSize, Buttons, &n); // check what square the user chose on the board
-            PlayerSelect(players);
+            PlayerSelect(players);//check what player mode was chosen
             GameSquareSelect(Buttons, n, &turn);//checks where the user clicks on the board
             DrawBoard(start_x_vert, start_y_vert, start_x_horiz, start_y_horiz, n); // draw the board
+
             DrawText("Board Size",600,80,20,BLACK);
             DrawText("Player Mode", 600,180,20,BLACK);
 
@@ -159,75 +169,97 @@ int main()
                 {
                     roundNumber++;
                 }
-            ///Reset board and turns after win/lose or draw
+        ///Reset board and turns after win/lose or draw
             BoardButtons(Buttons, n);
             turn = 1;
             winner = 4;
             }
-            ///Highlight which Rounds were chosen
-            if(SelectRounds[0].state == 1)
+        ///show what board size is selected
+        if(n == 3)
+        {
+            DrawLineEx((Vector2){600,155}, (Vector2){700,155},5,GREEN);
+        }
+        if(n == 4)
+        {
+            DrawLineEx((Vector2){800,155}, (Vector2){900,155},5,GREEN);
+        }
+        ///Show what player mode is selected
+        if(players[0].state == 1)
+        {
+            DrawLineEx((Vector2){600,255}, (Vector2){700,255},5,GREEN);
+        }
+        if(players[1].state == 1)
+        {
+            DrawLineEx((Vector2){800,255}, (Vector2){900,255},5,GREEN);
+        }
+        ///Highlight which Rounds were chosen
+        if(state == STATE_TOURNAMENT)//only allow the boxes to be highlighted if in tournament mode
+        {
+            if(SelectRounds[0].state == 1)// 1round
             {
                 DrawLineEx((Vector2){600,475}, (Vector2){685,475},5,GREEN);
             }
-            if(SelectRounds[1].state == 1)
+            if(SelectRounds[1].state == 1)//2 rounds
             {
                 DrawLineEx((Vector2){712,475}, (Vector2){797,475},5,GREEN);
             }
-            if(SelectRounds[2].state == 1)
+            if(SelectRounds[2].state == 1)//3 rounds
             {
                 DrawLineEx((Vector2){825,475}, (Vector2){910,475},5,GREEN);
             }
 
+        }
+
         ///Show what difficulty level was selected***********************
-            if(Difficulty[0].state == 1)
+        if(players[1].state == 1)// onl highlight the boxes if the user chose bot
+        {
+            if(Difficulty[0].state == 1)//easy
             {
-                DrawText("Easy", 600,350,20,BLACK);
+                DrawLineEx((Vector2){600,360}, (Vector2){685,360},5,GREEN);
             }
-            if(Difficulty[1].state == 1)
+            if(Difficulty[1].state == 1)//medium
             {
-                DrawText("Medium", 715,350,20,BLACK);
+                DrawLineEx((Vector2){710,360}, (Vector2){795,360},5,GREEN);
             }
-            if(Difficulty[2].state == 1)
+            if(Difficulty[2].state == 1)//hard
             {
-                DrawText("Hard", 830,350,20,BLACK);
+                DrawLineEx((Vector2){825,360}, (Vector2){910,360},5,GREEN);
             }
+        }
 
         ///Conditions for Difficult level**********************************
             SelectDifficulty(Difficulty);
-            if(players[1].state == 1 && winner == 4 && turn == 2)
+            if(players[1].state == 1 && winner == 4 && turn == 2)//check that bot was clicked, game is still in progress and that it is the bots turn
             {
-                if(n == 3)
+                if(n == 3)// bot for 3x3 board
                 {
-                    if(Difficulty[0].state == 1)
+                    if(Difficulty[0].state == 1)//easy
                     {
-                        EasyAI3(Buttons, n, &turn);
+                        EasyAI3(Buttons, n, &turn);//call the easy Opponent
                     }
-                    if(Difficulty[1].state == 1)
+                    if(Difficulty[1].state == 1)//medium
                     {
-                        MedAI3(Buttons, n, &turn);
+                        MedAI3(Buttons, n, &turn);//call the medium Opponent
                     }
-                    if(Difficulty[2].state == 1)
+                    if(Difficulty[2].state == 1)//hard
                     {
-                        HardAI3(Buttons, n, &turn);
+                        HardAI3(Buttons, n, &turn);//call the hard Opponent
                     }
                 }
 
-                if(n == 4)
+                if(n == 4)//bot for 4x4 board
                 {
-                    if(Difficulty[0].state == 1)
+                    if(Difficulty[0].state == 1)//easy
                     {
-                        EasyAI4(Buttons, n, &turn);
-                        DrawText("EASY", 300,300,20,BLACK);
+                        EasyAI4(Buttons, n, &turn);//call the easy Opponent
                     }
-                    if(Difficulty[1].state == 1)
+                    if(Difficulty[1].state == 1)//medium
                     {
-                        MedAI4(Buttons, n, &turn);
-                        DrawText("Medium", 300,300,20,BLACK);
+                        MedAI4(Buttons, n, &turn);//call the medium Opponent
                     }
-                    if(Difficulty[2].state == 1)
+                    if(Difficulty[2].state == 1)//hard
                     {
-                        HardAI4(Buttons, n, &turn);
-                        DrawText("HARD", 300,300,20,BLACK);
+                        HardAI4(Buttons, n, &turn);//call the hard Opponent
                     }
                 }
             }

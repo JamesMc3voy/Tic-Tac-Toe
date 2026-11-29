@@ -1,5 +1,25 @@
+/**********************************************************************
+*Title              :   Tic Tac Toe Project
+*FileName           :   MouseClicks.c
+*Authors            :   James
+*Origin Date        :   9/Nov/2026
+************************************************************************/
+/**********************************************************
+*Includes
+**********************************************************/
 #include "Buttons.h"
 #include"Board.h"
+
+/************ History Of Changes *************************************
+Date        Initials        Description
+14/11/26    JM              Created BoardSize select
+14/11/26    JM              GameSquareSelect
+16/11/26    JM              Playerselect
+23/11/26    JM              Select Difficulty
+23/11/26    JM              SelectRoundsMouseClick
+25/11/26    JM              ResetBtnClicked
+*********************************************************************/
+
 ///checks whether the user wants a 3x3 or a 4x4 board
 void BoardSizeSelect(BoardSquares BoardSize[], BoardSquares Buttons[], int *n)
 {
@@ -10,8 +30,8 @@ void BoardSizeSelect(BoardSquares BoardSize[], BoardSquares Buttons[], int *n)
             {
                 *n = 3;
                 BoardButtons(Buttons, *n);
-                BoardSize[0].state = 1;
-                BoardSize[1].state = 0;
+                BoardSize[0].state = 1;//update which box was chosen by state
+                BoardSize[1].state = 0;//update the other box state
             }
             //check both boxes, and assign the appropriate value to n and give n to the other funtions that are needed
             if (CheckCollisionPointRec(Cursor, BoardSize[1].box))
@@ -68,7 +88,7 @@ void PlayerSelect(BoardSquares players[])
             if (CheckCollisionPointRec(Cursor, players[0].box))
             {
                 players[0].state = 1;//update which box was chosen by state
-                players[1].state = 0;
+                players[1].state = 0;//update any box that was already selected
             }
             if (CheckCollisionPointRec(Cursor, players[1].box))
             {
@@ -86,8 +106,8 @@ void SelectDifficulty(BoardSquares Difficulty[])
             Vector2 Cursor = GetMousePosition();
             if (CheckCollisionPointRec(Cursor, Difficulty[0].box))
             {
-                Difficulty[0].state = 1;
-                Difficulty[1].state = 0;
+                Difficulty[0].state = 1;//update which box was chosen by state
+                Difficulty[1].state = 0;//update any box that was already selected
                 Difficulty[2].state = 0;
             }
             if (CheckCollisionPointRec(Cursor, Difficulty[1].box))
@@ -114,8 +134,8 @@ void SelectRoundsMouseClick(BoardSquares SelectRounds[])
             Vector2 Cursor = GetMousePosition();
             if (CheckCollisionPointRec(Cursor, SelectRounds[0].box))
             {
-                SelectRounds[0].state = 1;
-                SelectRounds[1].state = 0;
+                SelectRounds[0].state = 1;//update which box was chosen by state
+                SelectRounds[1].state = 0;//update any box that was already selected
                 SelectRounds[2].state = 0;
             }
             if (CheckCollisionPointRec(Cursor, SelectRounds[1].box))
@@ -132,7 +152,7 @@ void SelectRoundsMouseClick(BoardSquares SelectRounds[])
             }
         }
 }
-
+/// check if the reset btn was pressed
 void ResetBtnClicked(BoardSquares ResetBtn[])
 {
     if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
@@ -140,7 +160,7 @@ void ResetBtnClicked(BoardSquares ResetBtn[])
             Vector2 Cursor = GetMousePosition();
             if (CheckCollisionPointRec(Cursor, ResetBtn[0].box))
             {
-                ResetBtn[0].state = 1;
+                ResetBtn[0].state = 1;//if so set the state to 1
             }
         }
 }

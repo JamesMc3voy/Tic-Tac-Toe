@@ -1,5 +1,31 @@
+/**********************************************************************
+*Title              :   Tic Tac Toe Project
+*FileName           :   Buttons.c
+*Authors            :   James
+*Origin Date        :   9/Nov/2026
+************************************************************************/
+/**********************************************************
+*Includes
+**********************************************************/
 #include<raylib.h>
 #include"Buttons.h"
+
+/************ History Of Changes *************************************
+Date        Initials        Description
+10/11/26    JM              BoardButtons
+11/11/26    JM              DrawBoard Buttons
+11/11/26    JM              Structure for Boxes
+14/11/26    JM              BoardSizeButtons
+14/11/26    JM              DrawBoardSizeButtons
+16/11/26    JM              SelectPlayerButtons
+16/11/26    JM              DrawSelectPlayerButtons
+21/11/26    JM              SelectDifficultyButtons
+21/11/26    JM              DrawSelectDifficultyButtons
+21/11/26    JM              SelectRoundsButtons
+21/11/26    JM              DrawSelectRoundsButtons
+23/11/26    JM              CreateNewGameBtn
+23/11/26    JM              DrawNewGameBtn
+*********************************************************************/
 void BoardButtons(BoardSquares Buttons[],int n)  // create the boxes for the structure
 {
     for(int i = 0; i<n; i++)
@@ -85,7 +111,15 @@ void SelectRoundsButtons(BoardSquares SelectRounds[])
     for(int i=0;i<3;i++)
     {
         SelectRounds[i].box = (Rectangle){600+75*i*1.5,420,85,50};
-        SelectRounds[i].state = 0;
+        if(i == 0)
+        {
+            SelectRounds[i].state = 1;
+        }
+        else
+        {
+            SelectRounds[i].state = 0;
+        }
+
     }
 }
 
