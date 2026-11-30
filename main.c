@@ -142,14 +142,14 @@ int main()
             DrawPlayerButtonsStyled(players); // draw the buttons for the player or bot game modes
             DrawResetButtonStyled(ResetBtn);//draw the reset btn
 
-                                  // check what square the user chose on the board
-                                  //check what player mode was chosen
-                                  //checks where the user clicks on the board (removed the code her and replaced it with  this below)
+
+
+
             if (!roundOver)
             {
-                BoardSizeSelect(BoardSize, Buttons, &n);
-                PlayerSelect(players);
-                GameSquareSelect(Buttons, n, &turn);
+                BoardSizeSelect(BoardSize, Buttons, &n);// check what square the user chose on the board
+                PlayerSelect(players);//check what player mode was chosen
+                GameSquareSelect(Buttons, n, &turn);//checks where the user clicks on the board
             }
             else
             {
@@ -173,7 +173,6 @@ int main()
             }
 
             /// If a round is won or drawn
-
             /// Match was reset (ESC / Reset button) while the banner was up
             if (roundOver && winner == 4) roundOver = 0;
 
