@@ -306,7 +306,10 @@ int main()
                 DrawText("Difficulty Level",600,270,20,BLACK);
                 DrawText("Opponent Hacked Facecam:", 620, 492, 20, BLACK);
                 DrawSelectDifficultyButtons(Difficulty);//draw the difficulty select buttons
-                Difficulty[0].state = 1;
+                if(Difficulty[1].state ==0 &&Difficulty[2].state == 0)
+                {
+                    Difficulty[0].state = 1;
+                }
 
                 // Put the simple animated GIF snippet here
                 if (animFrames > 0 && ++frameCounter >= frameDelay)
