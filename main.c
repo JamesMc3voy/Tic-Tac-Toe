@@ -60,6 +60,13 @@ int main()
     char scoreText[50];
     char roundText[50];
 
+    // Adding Variables for the Winner Banner im making
+    int roundOver = 0;        // 1 while the result banner is showing
+    float resultTimer = 0.0f; // seconds left on the banner
+    int lastResult = 4;       // 1 = P1 won, 2 = P2/Bot won, 3 = draw
+
+
+
     // Getting the Robot Face
     int animFrames = 0;
     Image botGif = LoadImageAnim("bot_face.gif", &animFrames); // Loads all face frames
@@ -68,6 +75,7 @@ int main()
     int currentAnimFrame = 0;
     int frameDelay = 6;   // Speed control of the guy movement: higher = slower, lower = faster
     int frameCounter = 0;
+
 
     //initialising arrays for boxes
     BoardSquares BoardSize[2]; // 2 is the number of boxes needed for this array 3x3 or 4x4
@@ -130,13 +138,25 @@ int main()
             BeginDrawing();
             ClearBackground((Color){ 241, 245, 249, 255 });;
             DrawBoardButtons(Buttons, n); //draws the squares for the board that the user will click
-            DrawBoardSizeButtons(BoardSize);//draw the buttons for the 3x3 or 4x4 board
-            DrawSelectPlayerButtons(players); // draw the buttons for the player or bot game modes
-            DrawNewGameBtn(ResetBtn);//draw the reset btn
+            DrawBoardSizeButtonsStyled(BoardSize, n); //draw the buttons for the 3x3 or 4x4 board , Updated  for better UI
+            DrawPlayerButtonsStyled(players); // draw the buttons for the player or bot game modes
+            DrawResetButtonStyled(ResetBtn);//draw the reset btn
 
-            BoardSizeSelect(BoardSize, Buttons, &n); // check what square the user chose on the board
-            PlayerSelect(players);//check what player mode was chosen
-            GameSquareSelect(Buttons, n, &turn);//checks where the user clicks on the board
+                                  // check what square the user chose on the board
+                                  //check what player mode was chosen
+                                  //checks where the user clicks on the board (removed the code her and replaced it with  this below)
+            if (!roundOver)
+            {
+                BoardSizeSelect(BoardSize, Buttons, &n);
+                PlayerSelect(players);
+                GameSquareSelect(Buttons, n, &turn);
+            }
+            else
+            {
+                    DrawPieces(Buttons, n);
+            }
+
+
             DrawBoard(start_x_vert, start_y_vert, start_x_horiz, start_y_horiz, n); // draw the board
 
             DrawText("Board Size",600,80,20,BLACK);
@@ -153,27 +173,44 @@ int main()
             }
 
             /// If a round is won or drawn
-            if (winner == 1 || winner == 2 || winner == 3)
+
+            /// Match was reset (ESC / Reset button) while the banner was up
+            if (roundOver && winner == 4) roundOver = 0;
+
+            /// Round just ended: record it ONCE and start the banner
+            if (!roundOver && (winner == 1 || winner == 2 || winner == 3))
             {
                 if (winner == 1) score1++;
                 if (winner == 2) score2++;
-
-            /// CHANGED: Stop advancing past targetRounds in Tournament mode (e.g., stays on round 1 for 1-round button)
-                if (state == STATE_TOURNAMENT && roundNumber >= targetRounds)
-                {
-                    roundNumber = 0;
-                    score1 = 0;
-                    score2 = 0;
-                }
-                else
-                {
-                    roundNumber++;
-                }
-        ///Reset board and turns after win/lose or draw
-            BoardButtons(Buttons, n);
-            turn = 1;
-            winner = 4;
+                lastResult = winner;
+                roundOver = 1;
+                resultTimer = 2.0f;
             }
+
+            /// Banner time is up: reset for the next round
+            if (roundOver)
+            {
+                resultTimer -= GetFrameTime();
+                if (resultTimer <= 0.0f)
+                {
+                    if (state == STATE_TOURNAMENT && roundNumber >= targetRounds)
+                    {
+                        roundNumber = 1;
+                        score1 = 0;
+                        score2 = 0;
+                    }
+                    else
+                    {
+                        roundNumber++;
+                    }
+                    BoardButtons(Buttons, n);
+                    turn = 1;
+                    winner = 4;
+                    roundOver = 0;
+                }
+            }
+
+
         ///show what board size is selected
         if(n == 3)
         {
@@ -270,6 +307,7 @@ int main()
                 DrawText("Difficulty Level",600,270,20,BLACK);
                 DrawText("Opponent Hacked Facecam:", 620, 492, 20, BLACK);
                 DrawSelectDifficultyButtons(Difficulty);//draw the difficulty select buttons
+                Difficulty[0].state = 1;
 
                 // Put the simple animated GIF snippet here
                 if (animFrames > 0 && ++frameCounter >= frameDelay)
@@ -283,13 +321,19 @@ int main()
 
             if (state == STATE_TOURNAMENT) // Round choice is only for Tournament
             {
-                DrawSelectRoundsButtons(SelectRounds);
+                DrawRoundsButtonsStyled(SelectRounds);
                 DrawText("Select Number of Rounds",600,380,20,BLACK);
             }
 
         /// Display Rounds and Scores on screen
             sprintf(roundText, "Round: %d", roundNumber);
             sprintf(scoreText, "Score - X: %d | O: %d", score1, score2);
+            if (roundOver)
+            {
+                DrawResultBanner(lastResult, players[1].state == 1,
+                                 state == STATE_TOURNAMENT && roundNumber >= targetRounds,
+                                 score1, score2);
+            }
             DrawText(roundText, 60, 600, 30, DARKGRAY);
             DrawText(scoreText, 60, 650, 30, DARKGRAY); // I changed locations of the Score card - Malek
 
