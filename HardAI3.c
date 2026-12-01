@@ -21,7 +21,7 @@ static int EvalBoard(const int b[9])
     }
     for (int i = 0; i < 9; i++)
         if (b[i] == 0)
-        return 4;                                            // game is still on
+        return 4;                                           // game is still on
 
     return 3;                                               // draw
 }

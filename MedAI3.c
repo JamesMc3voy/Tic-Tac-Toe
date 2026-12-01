@@ -70,7 +70,8 @@ void MedAI3(BoardSquares Buttons[], int n, int *turn)
     if (n != 3 || *turn != 2) return;   // only works on 3x3 and if it sthe computers turn
 
     int b[9];
-    for (int i = 0; i < 9; i++) b[i] = Buttons[i].state;
+    for (int i = 0; i < 9; i++)
+    b[i] = Buttons[i].state;
 
     if (EvalBoard(b) != 4) return;      // if game is over,stop
 

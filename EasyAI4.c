@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 // Returns 1 (X wins), 2 (O wins), 3 (draw), 4 (still going)
-static int EvalBoard(const int b[9])
+static int EvalBoard(const int b[16])
 {
     static const int lines[10][4] = {
         {0,1,2,3},{4,5,6,7},{8,9,10,11},{12,13,14,15},      // possibe winning Outcomes

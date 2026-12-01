@@ -43,7 +43,7 @@ static int Minimax(int b[16], int numMaximizing, int depth)
         if (b[i] == 0)
         {
             b[i] = numMaximizing ? 2 : 1;
-            int score = Minimax(b, !numMaximizing, depth + 1);  //chacks ahead
+            int score = Minimax(b, !numMaximizing, depth + 1);  //checks ahead
             b[i] = 0;                                           //clears board
 
             if (numMaximizing  && score > best) best = score;   //O for Maximum
@@ -76,7 +76,10 @@ static int BestMove(const int board[16])
                 move = i;
             }
         }
+
+
     }
+
     return move;
 }
 
