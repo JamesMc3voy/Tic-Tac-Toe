@@ -119,7 +119,7 @@ int main()
             if(ResetBtn[0].state == 1)
             {
                 ResetMatchState(Buttons, n, &turn, &winner, &score1, &score2, &roundNumber);
-                ResetBtn[0].state = 0;
+                ResetBtn[0].state = 0;// update status of the reset btn
             }
 
 
@@ -247,7 +247,7 @@ int main()
         }
 
         ///Show what difficulty level was selected***********************
-        if(players[1].state == 1)// onl highlight the boxes if the user chose bot
+        if(players[1].state == 1)// only highlight the boxes if the user chose bot
         {
             if(Difficulty[0].state == 1)//easy
             {
