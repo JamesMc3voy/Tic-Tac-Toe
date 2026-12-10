@@ -28,6 +28,7 @@ Date        Initials        Description
 21/11/26    JM              DrawSelectRoundsButtons
 23/11/26    JM              CreateNewGameBtn
 23/11/26    JM              DrawNewGameBtn
+10/12/26    JM              Removed unecessary code for buttons
 *********************************************************************/
 typedef struct
 {
@@ -41,11 +42,7 @@ void DrawBoardButtons(BoardSquares Buttons[],int n);//draw the squares
 
 void BoardSizeButtons(BoardSquares BoardSize[]);//create the squares to choose board size
 
-//void DrawBoardSizeButtons(BoardSquares BoardSize[]);// draw the buttons to choose size of the board
-
 void SelectPlayerButtons(BoardSquares players[]);//create the boxes for player mode (bot or player)
-
-//void DrawSelectPlayerButtons(BoardSquares players[]);//draw the boxes for player mode
 
 void SelectDifficultyButtons(BoardSquares Difficulty[]);//create the difficulty select buttons
 
@@ -53,10 +50,6 @@ void DrawSelectDifficultyButtons(BoardSquares Difficulty[]);//draw the difficult
 
 void SelectRoundsButtons(BoardSquares SelectRounds[]);//create the number of rounds select buttons
 
-//void DrawSelectRoundsButtons(BoardSquares SelectRounds[]);//draw the number of rounds select buttons
-
 void CreateNewGameBtn(BoardSquares NewGameBtn[]);//create the box
-
-//void DrawNewGameBtn(BoardSquares NewGameBtn[]);//draw the box
 
 #endif
