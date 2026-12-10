@@ -94,9 +94,9 @@ void CheckWinner4x4(BoardSquares Buttons[], int n, int *winner)
     int diag2square3_4x4 = Buttons[9].state;
     int diag2square4_4x4 = Buttons[12].state;
 
-    for(int i =0; i<n*n; i++)
+    for(int i =0; i<n*n; i++)//this for loop gets the index for the squares in each row and column
     {
-        int square1col_4x4 = Buttons[i*4].state;//create a variable for each square in the rows or columns in a for loop
+        int square1col_4x4 = Buttons[i*4].state;
         int square2col_4x4 = Buttons[i*4 +1].state;
         int square3col_4x4 = Buttons[i*4 +2].state;
         int square4col_4x4 = Buttons[i*4 +3].state;

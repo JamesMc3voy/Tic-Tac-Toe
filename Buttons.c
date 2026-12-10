@@ -34,9 +34,9 @@ void BoardButtons(BoardSquares Buttons[],int n)  // create the boxes for the str
         {
             Buttons[i*n+j].box = (Rectangle){100+100*i,100+100*j,100,100};
             Buttons[i*n + j].state = 0;
-        }
+        }//i*n + j labels the boxes from (0 to 8) or (0 to 15) depending on n
     }
-}
+}//created column by row
 
 void DrawBoardButtons(BoardSquares Buttons[],int n)
 {
@@ -47,7 +47,7 @@ void DrawBoardButtons(BoardSquares Buttons[],int n)
 }//prints column by row
 
 
-void BoardSizeButtons(BoardSquares BoardSize[])//create the squares
+void BoardSizeButtons(BoardSquares BoardSize[])//create the squares 2 squares 3x3 4x4
 {
     for(int i = 0; i<2; i++)
     {
