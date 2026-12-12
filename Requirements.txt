@@ -1,5 +1,8 @@
 Tic Tac Toe Project Requirements
 
+Language: C
+Graphics Library: Raylib
+
 1. Download Raylib
   -Website: https://www.raylib.com/
 
