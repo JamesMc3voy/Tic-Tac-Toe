@@ -1,0 +1,10 @@
+Tic Tac Toe Project Requirements
+
+1. Download Raylib
+  -Website: https://www.raylib.com/
+
+2. CodeBlocks setup for Raylib
+  In compiler settings
+      -Linker Settings: raylib, opengl32, winmm, gdi32
+      -ToolChain Executables: Add path to w64devkit from raylib download
+      -Search Directories: Add path to src from raylib download
