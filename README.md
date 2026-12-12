@@ -1,14 +1,15 @@
 # Tic-Tac-Toe
 Tic Tac Toe C Project 
 
-#Features
+Features
   -3x3 and 4x4 boards
   -Player vs Player or Player vs Computer
   -Easy, Medium and Hard computer opponents for both board sizes
   -Freeplay mode and Tournament mode: best of 1, 3 or 5 rounds
   -Score and round tracking, with a result banner after each round
 
-#Members
+Members:
+
 Member 1: Game Board, Rules, Setting Buttons, Integration
 
 Member 2: Computer Opponent Code, Hard Medium, Easy for 3x3 and 4x4 Board
