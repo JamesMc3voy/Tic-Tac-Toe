@@ -65,8 +65,6 @@ int main()
     float resultTimer = 0.0f; // seconds left on the banner
     int lastResult = 4;       // 1 = P1 won, 2 = P2/Bot won, 3 = draw
 
-
-
     // Getting the Robot Face
     int animFrames = 0;
     Image botGif = LoadImageAnim("bot_face.gif", &animFrames); // Loads all face frames
@@ -75,7 +73,6 @@ int main()
     int currentAnimFrame = 0;
     int frameDelay = 6;   // Speed control of the guy movement: higher = slower, lower = faster
     int frameCounter = 0;
-
 
     //initialising arrays for boxes
     BoardSquares BoardSize[2]; // 2 is the number of boxes needed for this array 3x3 or 4x4
@@ -127,7 +124,6 @@ int main()
             if (state == STATE_TOURNAMENT)
             {
                 SelectRoundsMouseClick(SelectRounds);
-                //DrawText("Best of ",60,550,30,BLACK);
             }
 
             // CHANGED: arget rounds from selected round button (defaults to 1)
@@ -136,14 +132,11 @@ int main()
             else if (SelectRounds[2].state == 1) targetRounds = 5;
 
             BeginDrawing();
-            ClearBackground((Color){ 241, 245, 249, 255 });;
+            ClearBackground((Color){ 241, 245, 249, 255 });
             DrawBoardButtons(Buttons, n); //draws the squares for the board that the user will click
             DrawBoardSizeButtonsStyled(BoardSize, n); //draw the buttons for the 3x3 or 4x4 board , Updated  for better UI
             DrawPlayerButtonsStyled(players); // draw the buttons for the player or bot game modes
             DrawResetButtonStyled(ResetBtn);//draw the reset btn
-
-
-
 
             if (!roundOver)
             {
@@ -158,7 +151,7 @@ int main()
 
 
             DrawBoard(start_x_vert, start_y_vert, start_x_horiz, start_y_horiz, n); // draw the board
-
+            ///Draw TEXT
             DrawText("Board Size",600,80,20,BLACK);
             DrawText("Player Mode", 600,180,20,BLACK);
 
@@ -243,7 +236,6 @@ int main()
             {
                 DrawLineEx((Vector2){825,475}, (Vector2){910,475},5,GREEN);
             }
-
         }
 
         ///Show what difficulty level was selected***********************
@@ -306,7 +298,7 @@ int main()
                 DrawText("Difficulty Level",600,270,20,BLACK);
                 DrawText("Opponent Hacked Facecam:", 620, 492, 20, BLACK);
                 DrawSelectDifficultyButtons(Difficulty);//draw the difficulty select buttons
-                if(Difficulty[1].state ==0 &&Difficulty[2].state == 0)
+                if(Difficulty[1].state ==0 && Difficulty[2].state == 0)
                 {
                     Difficulty[0].state = 1;
                 }
