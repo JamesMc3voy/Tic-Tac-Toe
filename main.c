@@ -113,7 +113,7 @@ int main()
                 state = STATE_MENU;
             }
             ResetBtnClicked(ResetBtn);
-            if(ResetBtn[0].state == 1)
+            if(ResetBtn[0].state == 1)z
             {
                 ResetMatchState(Buttons, n, &turn, &winner, &score1, &score2, &roundNumber);
                 ResetBtn[0].state = 0;// update status of the reset btn
